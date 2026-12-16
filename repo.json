@@ -1,0 +1,34 @@
+[
+  {
+    "Author": "Berlioz",
+    "Name": "Idle Number",
+    "InternalName": "IdleNumero",
+    "AssemblyVersion": "1.5.0.0",
+    "Punchline": "Shows your current idle (/cpose) number in the server info bar, with a menu to pick your idle.",
+    "Description": "Shows the number of your character's idle pose (/cpose) in the server info bar (\"Idle 4\"). The tooltip gives the kind of pose (standing, weapon drawn, sitting on a chair, sitting on the ground, dozing) and the animation file (pose04, s_pose02...) or the name you gave it.\n\nLeft click on the entry: a menu to choose your idle (the plugin sends /cpose as many times as needed, just as if you typed it, so other players see the change). Right click: show or hide a small floating frame. In the menu, right click on an idle to give it your own name (saved per character).\n\nAvailable in English, French and German (choose in the settings).\n\nCommands: /idlenum (frame), /idlenum 4 (switch to idle 4), /idlenum bar, /idlenum config, /idlenum en|fr|de (language).",
+    "Changelog": "English, French and German (choose in the settings or with /idlenum en|fr|de).",
+    "ApplicableVersion": "any",
+    "RepoUrl": "https://github.com/Berlioz-Insomniacs/IdleNumber",
+    "Tags": [
+      "idle",
+      "cpose",
+      "pose",
+      "emote",
+      "ui",
+      "dtr"
+    ],
+    "DalamudApiLevel": 15,
+    "LoadRequiredState": 0,
+    "LoadSync": false,
+    "CanUnloadAsync": false,
+    "LoadPriority": 0,
+    "IconUrl": "https://raw.githubusercontent.com/Berlioz-Insomniacs/IdleNumber/main/IdleNumero/images/icon.png",
+    "DownloadLinkInstall": "https://github.com/Berlioz-Insomniacs/IdleNumber/releases/latest/download/latest.zip",
+    "DownloadLinkTesting": "https://github.com/Berlioz-Insomniacs/IdleNumber/releases/latest/download/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/Berlioz-Insomniacs/IdleNumber/releases/latest/download/latest.zip",
+    "IsHide": false,
+    "IsTestingExclusive": false,
+    "AcceptsFeedback": false,
+    "LastUpdate": 1797438667
+  }
+]
