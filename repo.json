@@ -3,10 +3,10 @@
     "Author": "Berlioz",
     "Name": "Idle Number",
     "InternalName": "IdleNumero",
-    "AssemblyVersion": "1.6.0.0",
+    "AssemblyVersion": "1.6.1.0",
     "Punchline": "Show and choose your IDLE number in two clicks.",
     "Description": "Show and choose your IDLE number in two clicks.\n\n/idlenum\n/idlenum [number] to change idle",
-    "Changelog": "Randomize idle standing animation on / off in the menu (the game's own option). /idlenum now opens the settings; /idlenum [number] changes idle.",
+    "Changelog": "The plugin icon now shows for the installed plugin.",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/Berlioz-Insomniacs/IdleNumber",
     "Tags": [
@@ -29,6 +29,6 @@
     "IsHide": false,
     "IsTestingExclusive": false,
     "AcceptsFeedback": false,
-    "LastUpdate": 1797440671
+    "LastUpdate": 1797441480
   }
 ]

@@ -5,5 +5,7 @@
   "Description": "Show and choose your IDLE number in two clicks.\n\n/idlenum\n/idlenum [number] to change idle",
   "ApplicableVersion": "any",
   "AcceptsFeedback": false,
+  "RepoUrl": "https://github.com/Berlioz-Insomniacs/IdleNumber",
+  "IconUrl": "https://raw.githubusercontent.com/Berlioz-Insomniacs/IdleNumber/main/IdleNumero/images/icon.png",
   "Tags": [ "idle", "cpose", "pose", "emote", "ui", "dtr" ]
 }
