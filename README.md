@@ -2,6 +2,8 @@
 
 <img src="IdleNumero/images/icon.png" width="128" align="right" alt="Idle Number icon">
 
+**Show and choose your IDLE number in two clicks.**
+
 A [Dalamud](https://github.com/goatcorp/Dalamud) plugin for FINAL FANTASY XIV: it shows the number of your current
 idle pose (`/cpose`) in the server info bar, and lets you pick your idle from a menu.
 
@@ -12,6 +14,8 @@ idle pose (`/cpose`) in the server info bar, and lets you pick your idle from a 
   (`pose04`, `s_pose02`...).
 - **Left click: choose your idle.** The menu lists every idle of your current posture. Pick one and the plugin sends
   `/cpose` as many times as needed, just as if you typed it, so other players see the change.
+- **"Randomize idle standing animation" on / off** right in the menu: the game's own option, which makes the game
+  switch between your standing idles at random.
 - **Your own names.** In the menu, right click on an idle to rename it (Enter saves, Esc cancels, empty = original
   name). Names are saved per character.
 - **Right click: a small floating frame** with the number (lockable, size and opacity settings, can hide in combat
@@ -32,28 +36,29 @@ idle pose (`/cpose`) in the server info bar, and lets you pick your idle from a 
 
 | Command | Effect |
 |---|---|
-| `/idlenum` | show or hide the frame |
-| `/idlenum 4` | switch to idle 4 (works in macros) |
-| `/idlenum bar` | show the number in the server info bar or not |
-| `/idlenum config` | settings |
-| `/idlenum en` / `fr` / `de` | language |
+| `/idlenum` | settings (language, server info bar, frame) |
+| `/idlenum [number]` | change idle, e.g. `/idlenum 4` (works in macros) |
 
 ## Français
 
-Affiche le numéro de ton idle (`/cpose`) dans la barre d'info serveur. Clic gauche : menu pour choisir ton idle.
+Affiche et choisis ton numéro d'idle en deux clics. Le numéro de ton idle (`/cpose`) s'affiche dans la barre
+d'info serveur. Clic gauche : menu pour choisir ton idle, avec la case « Alterner les poses aléatoirement ».
 Clic droit sur un idle du menu : le renommer. Clic droit sur l'entrée : petit cadre flottant.
+`/idlenum` : réglages. `/idlenum [numéro]` : changer d'idle.
 Installation : `/xlsettings`, onglet **Experimental**, section **Custom Plugin Repositories** : colle l'adresse
 ci-dessus, clique sur **+**, coche **Enabled**, puis **Save and Close**. Ensuite `/xlplugins`, cherche
-**Idle Number** et installe-le. Langue : `/idlenum fr` ou dans les réglages.
+**Idle Number** et installe-le. Langue : dans les réglages (`/idlenum`).
 (Les noms des onglets peuvent être traduits selon la langue de Dalamud.)
 
 ## Deutsch
 
-Zeigt die Nummer deiner Idle-Haltung (`/cpose`) in der Serverinfoleiste. Linksklick: Menü zur Auswahl des Idles.
-Rechtsklick auf ein Idle im Menü: umbenennen. Rechtsklick auf den Eintrag: kleiner schwebender Rahmen.
+Zeige und wähle deine Idle-Nummer mit zwei Klicks. Die Nummer deiner Idle-Haltung (`/cpose`) erscheint in der
+Serverinfoleiste. Linksklick: Menü zur Auswahl des Idles, mit dem Kästchen „Stehposenwechsel bei Untätigkeit
+aktivieren“. Rechtsklick auf ein Idle im Menü: umbenennen. Rechtsklick auf den Eintrag: kleiner schwebender Rahmen.
+`/idlenum`: Einstellungen. `/idlenum [Nummer]`: Idle wechseln.
 Installation: `/xlsettings`, Reiter **Experimental**, Abschnitt **Custom Plugin Repositories**: die Adresse oben
 einfügen, auf **+** klicken, **Enabled** anhaken, dann **Save and Close**. Danach `/xlplugins`, nach
-**Idle Number** suchen und installieren. Sprache: `/idlenum de` oder in den Einstellungen.
+**Idle Number** suchen und installieren. Sprache: in den Einstellungen (`/idlenum`).
 (Die Namen der Reiter können je nach Dalamud-Sprache übersetzt sein.)
 
 ## Build

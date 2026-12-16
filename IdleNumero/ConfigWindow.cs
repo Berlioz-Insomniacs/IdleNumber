@@ -65,9 +65,8 @@ public sealed class ConfigWindow : Window
 
         ImGui.Separator();
         ImGui.TextUnformatted(t.DragHint);
-        ImGui.TextUnformatted(t.CmdFrame);
+        ImGui.TextUnformatted(t.CmdSettings);
         ImGui.TextUnformatted(t.CmdIdle);
-        ImGui.TextUnformatted(t.CmdLang);
 
         if (changed)
             c.Save();

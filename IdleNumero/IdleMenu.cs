@@ -1,5 +1,6 @@
 using System.Numerics;
 using Dalamud.Bindings.ImGui;
+using Dalamud.Game.Config;
 using PoseType = FFXIVClientStructs.FFXIV.Client.Game.Control.EmoteController.PoseType;
 
 namespace IdleNumero;
@@ -91,6 +92,15 @@ public sealed class IdleMenu
             }
         }
         ImGui.Separator();
+        // the game's own option (Character Configuration > Control Settings > Character): the game itself cycles
+        // the standing idles at random after its idle delay. A checkbox: clicking it keeps the menu open.
+        if (Plugin.GameConfig.TryGet(UiConfigOption.IdleEmoteRandomType, out uint random))
+        {
+            var on = random != 0;
+            if (ImGui.Checkbox($"{t.RandomPoses}##alterner", ref on))
+                Plugin.GameConfig.Set(UiConfigOption.IdleEmoteRandomType, on ? 1u : 0u);
+            ImGui.Separator();
+        }
         if (ImGui.Selectable($"{(config.Show ? t.HideFrame : t.ShowFrame)}##cadre"))
         {
             plugin.ToggleFrame();

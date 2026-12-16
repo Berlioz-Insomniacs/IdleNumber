@@ -19,6 +19,7 @@ public sealed class Plugin : IDalamudPlugin
     [PluginService] internal static IFramework Framework { get; private set; } = null!;
     [PluginService] internal static IChatGui Chat { get; private set; } = null!;
     [PluginService] internal static IPlayerState PlayerState { get; private set; } = null!;
+    [PluginService] internal static IGameConfig GameConfig { get; private set; } = null!;
 
     private const string Command = "/idlenum";
 
@@ -103,29 +104,14 @@ public sealed class Plugin : IDalamudPlugin
         Framework.RunOnTick(RegisterCommand);
     }
 
+    /// <summary>v1.6: only two forms. "/idlenum [number]" switches idle; "/idlenum" (or anything else) opens or closes
+    /// the settings, where everything else lives (frame, bar, language).</summary>
     private void OnCommand(string command, string args)
     {
-        var a = args.Trim().ToLowerInvariant();
-        if (a is "config" or "cfg" or "settings" or "reglages" or "réglages" or "einstellungen")
-            settings.Toggle();
-        else if (a is "on" or "an")
-            SetFrameShown(true);
-        else if (a is "off" or "aus")
-            SetFrameShown(false);
-        else if (a is "barre" or "bar" or "leiste")
-        {
-            Config.ShowInBar = !Config.ShowInBar;
-            Config.Save();
-        }
-        else if (a is "en" or "fr" or "de")
-        {
-            SetLanguage(a);
-            Chat.Print(Loc.Get(a).LanguageName, "Idle Number");
-        }
-        else if (byte.TryParse(a, out var wanted))
+        if (byte.TryParse(args.Trim(), out var wanted))
             ChangeIdle(wanted);
         else
-            ToggleFrame();
+            settings.Toggle();
     }
 
     private void ChangeIdle(byte wanted)

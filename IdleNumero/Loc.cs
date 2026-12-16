@@ -57,9 +57,7 @@ public static class Loc
         EditHelp = "Enter: save   Esc: cancel   (empty = original name)",
         CannotSwitch = "Cannot switch to idle {0} right now (/cpose refused?).",
         OnlyIdles = "There are only idles 0 to {0} for \"{1}\".",
-        CommandHelp = "Show or hide the Idle Number frame. \"/idlenum 4\": switch to idle 4. " +
-                      "\"/idlenum bar\": in the server info bar or not. \"/idlenum config\": settings. " +
-                      "\"/idlenum en|fr|de\": language.",
+        CommandHelp = "Open the Idle Number settings. \"/idlenum 4\": switch to idle 4 (works in macros).",
         SettingsTitle = "Idle Number - settings",
         LanguageLabel = "Language",
         BarHeader = "Server info bar",
@@ -76,9 +74,9 @@ public static class Loc
         Size = "Number size",
         Opacity = "Background opacity",
         DragHint = "When unlocked, drag the frame to place it.",
-        CmdFrame = "/idlenum: show or hide the frame   /idlenum bar: the server info bar",
-        CmdIdle = "/idlenum 4: switch to idle 4   /idlenum config: these settings",
-        CmdLang = "/idlenum en | fr | de: language",
+        CmdSettings = "/idlenum: these settings",
+        CmdIdle = "/idlenum 4: switch to idle 4 (works in macros)",
+        RandomPoses = "Randomize idle standing animation",
     };
 
     public static readonly Strings French = new()
@@ -103,9 +101,7 @@ public static class Loc
         EditHelp = "Entrée : valider   Échap : annuler   (vide = nom d'origine)",
         CannotSwitch = "Impossible de passer à l'idle {0} pour le moment (/cpose refusé ?).",
         OnlyIdles = "Il n'y a que les idles 0 à {0} pour « {1} ».",
-        CommandHelp = "Affiche ou masque le cadre d'Idle Number. « /idlenum 4 » : passer à l'idle 4. " +
-                      "« /idlenum barre » : dans la barre d'info serveur ou non. « /idlenum config » : réglages. " +
-                      "« /idlenum en|fr|de » : langue.",
+        CommandHelp = "Ouvre les réglages d'Idle Number. « /idlenum 4 » : passer à l'idle 4 (marche dans une macro).",
         SettingsTitle = "Idle Number - réglages",
         LanguageLabel = "Langue",
         BarHeader = "Barre d'info serveur",
@@ -122,9 +118,9 @@ public static class Loc
         Size = "Taille du numéro",
         Opacity = "Opacité du fond",
         DragHint = "Déverrouillé, fais glisser le cadre pour le placer.",
-        CmdFrame = "/idlenum : afficher ou masquer le cadre   /idlenum barre : la barre d'info serveur",
-        CmdIdle = "/idlenum 4 : passer à l'idle 4   /idlenum config : ces réglages",
-        CmdLang = "/idlenum en | fr | de : langue",
+        CmdSettings = "/idlenum : ces réglages",
+        CmdIdle = "/idlenum 4 : passer à l'idle 4 (marche dans une macro)",
+        RandomPoses = "Alterner les poses aléatoirement",
     };
 
     public static readonly Strings German = new()
@@ -149,9 +145,7 @@ public static class Loc
         EditHelp = "Enter: speichern   Esc: abbrechen   (leer = Originalname)",
         CannotSwitch = "Wechsel zu Idle {0} gerade nicht möglich (/cpose abgelehnt?).",
         OnlyIdles = "Für \"{1}\" gibt es nur die Idles 0 bis {0}.",
-        CommandHelp = "Blendet den Rahmen von Idle Number ein oder aus. \"/idlenum 4\": zu Idle 4 wechseln. " +
-                      "\"/idlenum leiste\": in der Serverinfoleiste anzeigen oder nicht. \"/idlenum config\": Einstellungen. " +
-                      "\"/idlenum en|fr|de\": Sprache.",
+        CommandHelp = "Öffnet die Einstellungen von Idle Number. \"/idlenum 4\": zu Idle 4 wechseln (auch in Makros).",
         SettingsTitle = "Idle Number - Einstellungen",
         LanguageLabel = "Sprache",
         BarHeader = "Serverinfoleiste",
@@ -168,9 +162,9 @@ public static class Loc
         Size = "Größe der Nummer",
         Opacity = "Deckkraft des Hintergrunds",
         DragHint = "Entsperrt kannst du den Rahmen durch Ziehen platzieren.",
-        CmdFrame = "/idlenum: Rahmen ein- oder ausblenden   /idlenum leiste: die Serverinfoleiste",
-        CmdIdle = "/idlenum 4: zu Idle 4 wechseln   /idlenum config: diese Einstellungen",
-        CmdLang = "/idlenum en | fr | de: Sprache",
+        CmdSettings = "/idlenum: diese Einstellungen",
+        CmdIdle = "/idlenum 4: zu Idle 4 wechseln (auch in Makros)",
+        RandomPoses = "Stehposenwechsel bei Untätigkeit aktivieren",
     };
 }
 
@@ -187,7 +181,10 @@ public sealed class Strings
     public required string SettingsTitle, LanguageLabel;
     public required string BarHeader, ShowInBar, BarShowKind, BarClicks, BarPlace;
     public required string FrameHeader, ShowFrameBox, Lock, ShowDetail, HideInCombat, HideInDuty, Size, Opacity;
-    public required string DragHint, CmdFrame, CmdIdle, CmdLang;
+    public required string DragHint, CmdSettings, CmdIdle;
+
+    /// <summary>The game's own label of its "IdleEmoteRandomType" option (Addon row 8257, trailing dot removed).</summary>
+    public required string RandomPoses;
 
     public string IdleLabel(int index) => string.Format(Idle, index);
 }
