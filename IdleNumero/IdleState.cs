@@ -15,11 +15,28 @@ public static unsafe class IdleState
         if (player == null || player.Address == nint.Zero)
             return null;
         var chara = (Character*)player.Address;
-        return new Pose(chara->EmoteController.CurrentPoseType, chara->EmoteController.CPoseState);
+        return new Pose(ReadType(chara), chara->EmoteController.CPoseState);
     }
 
+    /// <summary>The kind of pose the player is in. In the base idle (no /cpose played yet, or after moving) the game
+    /// leaves CurrentPoseType at 255 = none: then ask the game for the posture, with the function /cpose itself uses.
+    /// It answers -1 when no pose is possible (mounted, in an emote...): then standing, or weapon drawn.</summary>
+    private static PoseType ReadType(Character* chara)
+    {
+        var type = chara->EmoteController.CurrentPoseType;
+        if (IsKnown(type))
+            return type;
+        var kind = chara->EmoteController.GetPoseKind();
+        if (kind >= 0 && IsKnown((PoseType)kind))
+            return (PoseType)kind;
+        return chara->IsWeaponDrawn ? PoseType.WeaponDrawn : PoseType.Idle;
+    }
+
+    private static bool IsKnown(PoseType type) => type <= PoseType.AvalancheGatlingGun;
+
     /// <summary>The last valid idle index for this kind of pose (count - 1), from the game.</summary>
-    public static byte MaxIndex(PoseType type) => EmoteController.GetAvailablePoses(type);
+    public static byte MaxIndex(PoseType type)
+        => IsKnown(type) ? EmoteController.GetAvailablePoses(type) : (byte)0;
 
     public static string Kind(PoseType type)
     {

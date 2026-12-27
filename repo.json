@@ -3,10 +3,10 @@
     "Author": "Berlioz",
     "Name": "Idle Number",
     "InternalName": "IdleNumero",
-    "AssemblyVersion": "1.6.1.0",
+    "AssemblyVersion": "1.6.2.0",
     "Punchline": "Show and choose your IDLE number in two clicks.",
     "Description": "Show and choose your IDLE number in two clicks.\n\n/idlenum\n/idlenum [number] to change idle",
-    "Changelog": "The plugin icon now shows for the installed plugin.",
+    "Changelog": "Fixed the menu listing 256 idles while in the base idle.",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/Berlioz-Insomniacs/IdleNumber",
     "Tags": [
@@ -29,6 +29,6 @@
     "IsHide": false,
     "IsTestingExclusive": false,
     "AcceptsFeedback": false,
-    "LastUpdate": 1797441480
+    "LastUpdate": 1798369415
   }
 ]
